@@ -1,1 +1,1 @@
-cryptography
+pefile==2023.2.7

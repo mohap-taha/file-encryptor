@@ -1,24 +1,39 @@
-# 🔐 File Encryptor Tool (Python)
+# 🛡️ Malware Static Analyzer (Python)
 
-A simple Python tool to encrypt and decrypt files using symmetric encryption (Fernet / AES).
+A complete offline static analysis tool for inspecting files and surfacing potential malware indicators without execution.
 
-## 🚀 Features
-- Encrypt files securely
-- Decrypt files using the same key
-- Automatic key generation
+## ✨ Features
+- Hashing (MD5/SHA1/SHA256)
+- File type detection (PE/ELF/Mach-O and MIME)
+- Shannon entropy calculation
+- Optional PE metadata extraction (imports, sections, entry point)
+- Optional string extraction and heuristic indicators
+- JSON report export
 
-## 🛠 Technologies
-- Python 3
-- cryptography library (Fernet / AES)
+## 📦 Project Structure
+```
+malware_static_analyzer/
+  analyzer.py
+  cli.py
+  indicators.py
+  report.py
+  utils.py
+main.py
+```
 
-## 📌 Usage
+## 🚀 Quick Start
 ```bash
-python main.py
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+python main.py /path/to/sample.exe --strings
+```
+
+## 📝 Example
+```bash
+python main.py samples/suspicious.bin --strings --output reports/suspicious.json
 ```
 
 ## ⚠️ Disclaimer
-This project is for **educational purposes only**.  
-Do NOT use it for illegal activities.
-
-## 👨‍💻 Author
-Mohap Taha – Cyber Security Enthusiast
+This project is for educational and defensive analysis only. Do not use it for illegal activities.
